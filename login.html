@@ -1,0 +1,284 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Recolab.id</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b111e;       /* Biru navy sangat gelap */
+            --card-bg: #131b2e;        /* Biru slate premium */
+            --primary-accent: #2563eb;   /* Biru elektrik cerah */
+            --text-main: #ffffff;      /* Putih bersih */
+            --text-muted: #64748b;     /* Abu-abu pudar */
+            --input-bg: #0b111e;       
+            --input-border: #1e293b;
+            --error-color: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            border: 1px solid #1e293b;
+        }
+
+        .accent-bar {
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-accent);
+            margin: 0 auto 25px auto;
+            border-radius: 2px;
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        h2 span {
+            color: #64748b; 
+        }
+
+        .error-list {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .error-list p {
+            margin: 0;
+            padding: 0;
+        }
+
+        .input-group {
+            margin-top: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .input-icon-right {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .info-text {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 0 5px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-accent);
+            border: none;
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .divider {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--input-border);
+        }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px;
+            background-color: #ffffff;
+            border: none;
+            color: #0b111e;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            box-sizing: border-box;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-google:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 0 5px;
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+        }
+
+        .link-muted {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .link-muted:hover {
+            color: var(--text-main);
+        }
+
+        .link-accent {
+            color: var(--primary-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .link-accent:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="accent-bar"></div>
+    <h2>RECOLAB<span>.ID</span></h2>
+
+    {% if form.errors or form.non_field_errors %}
+    <div class="error-list">
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        {% else %}
+            <p>Username, Email, atau Password salah. Silakan coba lagi.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        
+        <div class="input-group">
+            <input type="text" name="login" class="form-input" placeholder="Username atau Email" required autocomplete="username" value="{{ form.login.value|default:'' }}">
+        </div>
+        
+        <div class="input-group">
+            <input type="password" name="password" id="passwordInput" class="form-input" placeholder="Password" required autocomplete="current-password">
+            <i class="fa-regular fa-eye input-icon-right" id="togglePassword"></i>
+        </div>
+
+        <div class="info-text">
+            Gunakan akun yang terdaftar untuk masuk secara manual, atau gunakan alternatif Google di bawah ini.
+        </div>
+
+        <button type="submit" class="btn-submit">MASUK</button>
+    </form>
+
+    <div class="divider">ATAU</div>
+
+    <form method="POST" action="{% provider_login_url 'google' process='login' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-google">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+            Login dengan Google
+        </button>
+    </form>
+
+    <div class="footer-links">
+        <a href="{% url 'account_reset_password' %}" class="link-muted">Forgot Password?</a>
+        <a href="{% url 'account_signup' %}" class="link-accent">Create Account</a>
+    </div>
+</div>
+
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#passwordInput');
+
+    togglePassword.addEventListener('click', function () {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+</script>
+
+</body>
+</html>

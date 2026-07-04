@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFO - RECOLAB.ID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0b111e; 
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <header class="w-full flex items-center justify-between px-6 py-4 border-b border-slate-800/60 bg-[#0b111e] sticky top-0 z-40">
+        <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white transition p-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <div class="text-center flex flex-col items-center">
+            <span class="text-[8px] md:text-[9px] font-bold tracking-[0.4em] text-blue-400 uppercase leading-none mb-1">PREMIUM AUTOMOTIVE</span>
+            <h1 class="text-sm md:text-base font-[900] tracking-[0.2em] text-white uppercase leading-none">RECOLAB.ID</h1>
+        </div>
+
+        <div class="w-10 h-10"></div>
+    </header>
+
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="sidebar-menu" class="fixed top-0 left-0 bottom-0 w-64 bg-[#0b111e] border-r border-slate-700/60 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col p-6 h-screen justify-between">
+        <div>
+            <div class="mb-14 flex justify-start pl-2">
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white transition cursor-pointer p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-8 pl-2">
+                <a href="{% url 'home' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">HOME</a>
+                <a href="{% url 'info' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">INFO</a>
+                <a href="{% url 'store' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">STORE</a>
+                <a href="{% url 'booking_page' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">BOOKING</a>
+            </nav>
+        </div>
+        <div class="pl-2 pb-6 border-t border-white/10 pt-6">
+            <p class="text-[9px] font-bold tracking-[0.3em] text-slate-500 uppercase mb-3">SOCIALS</p>
+            <div class="flex flex-col space-y-2 text-[11px] font-bold tracking-[0.15em]">
+                <a href="https://instagram.com/recolab.id" target="_blank" class="text-slate-400 hover:text-white transition uppercase">INSTAGRAM</a>
+                <a href="https://wa.me/6285121217374" target="_blank" class="text-slate-400 hover:text-white transition uppercase">WHATSAPP</a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <div class="bg-[#0c1424] border border-blue-900/40 rounded-2xl p-6 md:p-8 flex flex-col justify-between">
+            <div>
+                <h2 class="text-center text-blue-400 font-[900] text-sm md:text-base uppercase tracking-[0.25em] mb-8">
+                    {{ info.title|default:"APA ITU RECOLAB.ID ?" }}
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-full aspect-square bg-slate-800 rounded-xl overflow-hidden mb-3 border border-slate-700/40">
+                            {% if info.image_before %}
+                                <img src="{{ info.image_before.url }}" alt="Before" class="w-full h-full object-cover">
+                            {% else %}
+                                <img src="{% static 'images/before.jpg' %}" alt="Before" class="w-full h-full object-cover">
+                            {% endif %}
+                        </div>
+                        <span class="text-[10px] font-[900] text-blue-400/80 tracking-[0.2em] uppercase">BEFORE</span>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <div class="w-full aspect-square bg-slate-800 rounded-xl overflow-hidden mb-3 border border-slate-700/40">
+                            {% if info.image_after %}
+                                <img src="{{ info.image_after.url }}" alt="After" class="w-full h-full object-cover">
+                            {% else %}
+                                <img src="{% static 'images/after.jpg' %}" alt="After" class="w-full h-full object-cover">
+                            {% endif %}
+                        </div>
+                        <span class="text-[10px] font-[900] text-blue-400/80 tracking-[0.2em] uppercase">AFTER</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-400 leading-relaxed tracking-wide font-normal text-justify pt-4 border-t border-slate-800/60">
+                {{ info.description|default:"selain menjual baut titanium dengan kualitas grade 5 Recolab.id juga menyediakan jasa recolor atau lebih di kenal dengan proses perubahan warna baut titanium yang kusam di kembalikan ke warna yang lebih fresh dan mengkilat kembali seperti keadaan baru lagi Dan pada awalnya RECOLAB.ID berasal dari recolor baut Titanium hingga berkembang ke jual part part lainnya." }}
+            </p>
+        </div>
+
+        <div class="bg-[#0c1424] border border-blue-900/40 rounded-2xl p-6 md:p-8 flex flex-col justify-center space-y-8">
+            
+            <div class="flex items-start space-x-4">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-xl overflow-hidden flex-shrink-0 border border-slate-700/40">
+                    {% if info.proses_1_image %}
+                        <img src="{{ info.proses_1_image.url }}" alt="Proses 1" class="w-full h-full object-cover">
+                    {% else %}
+                        <img src="{% static 'images/proses1.jpg' %}" alt="Proses 1" class="w-full h-full object-cover">
+                    {% endif %}
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed tracking-wide text-left pt-1">
+                    {{ info.proses_1_text|default:"proses di mulai dari baut yang ingin di buat warnanya kembali seperti baut atau ingin merubah warna bautnya ke warna yang lain" }}
+                </p>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-xl overflow-hidden flex-shrink-0 border border-slate-700/40">
+                    {% if info.proses_2_image %}
+                        <img src="{{ info.proses_2_image.url }}" alt="Proses 2" class="w-full h-full object-cover">
+                    {% else %}
+                        <img src="{% static 'images/proses2.jpg' %}" alt="Proses 2" class="w-full h-full object-cover">
+                    {% endif %}
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed tracking-wide text-left pt-1">
+                    {{ info.proses_2_text|default:"kemudian dilakukannya pe-netralan pada baut yang ingin di buat kembali fresh dari warna sebelumnya" }}
+                </p>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-xl overflow-hidden flex-shrink-0 border border-slate-700/40">
+                    {% if info.proses_3_image %}
+                        <img src="{{ info.proses_3_image.url }}" alt="Proses 3" class="w-full h-full object-cover">
+                    {% else %}
+                        <img src="{% static 'images/proses3.jpg' %}" alt="Proses 3" class="w-full h-full object-cover">
+                    {% endif %}
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed tracking-wide text-left pt-1">
+                    {{ info.proses_3_text|default:"kemudian lakukan proses pe warnaaan kembali setelah di lakukan pe-netralan pada baut, agar baut terlihat lebih mengkilat dan warnanya lebih cerah dari sebelumnya." }}
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full pb-6 text-center text-[8px] tracking-[0.3em] text-slate-600 uppercase font-medium">
+        © 2026 RECOLAB.ID CREATIVE.
+    </footer>
+
+    {% include 'todo/chatbot.html' %}
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar-menu');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.add('opacity-100'), 20);
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.remove('opacity-100');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+    </script>
+</body>
+</html>

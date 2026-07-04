@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECOLAB.ID - Premium Automotive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b111e;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <div class="absolute top-6 left-6 z-50">
+        <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white transition p-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="absolute top-6 right-6 z-50 flex items-center gap-4">
+        {% if not user.is_authenticated %}
+            <a href="{% url 'account_login' %}" class="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase shadow-lg backdrop-blur-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                Login
+            </a>
+        {% else %}
+            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-4 py-2 rounded-full shadow-lg backdrop-blur-sm">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <span class="text-[10px] font-black tracking-widest text-slate-400 uppercase">{{ user.username }}</span>
+                <a href="{% url 'account_logout' %}" class="text-[10px] font-black tracking-widest text-rose-400 hover:text-rose-300 transition uppercase ml-2 pl-2 border-l border-slate-700">
+                    Logout
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="sidebar-menu" class="fixed top-0 left-0 bottom-0 w-64 bg-[#0b111e] border-r border-slate-700/60 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col p-6 h-screen justify-between">
+        
+        <div>
+            <div class="mb-14 flex justify-start pl-2">
+                <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white transition cursor-pointer p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="flex flex-col space-y-8 pl-2">
+                <a href="{% url 'home' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">HOME</a>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'info' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">INFO</a>
+                    <a href="{% url 'store' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">STORE</a>
+                    <a href="{% url 'booking_page' %}" class="text-left text-white font-[900] text-sm uppercase tracking-[0.3em] hover:text-blue-400 transition">BOOKING</a>
+                {% else %}
+                    <a href="{% url 'account_login' %}" class="text-left text-slate-600 font-[900] text-sm uppercase tracking-[0.3em] transition flex items-center justify-between select-none group">
+                        <span class="blur-[1px] group-hover:blur-0 transition">INFO</span>
+                        <span class="text-[9px] font-bold text-amber-500/80 tracking-normal">🔒 LOCK</span>
+                    </a>
+                    <a href="{% url 'account_login' %}" class="text-left text-slate-600 font-[900] text-sm uppercase tracking-[0.3em] transition flex items-center justify-between select-none group">
+                        <span class="blur-[1px] group-hover:blur-0 transition">STORE</span>
+                        <span class="text-[9px] font-bold text-amber-500/80 tracking-normal">🔒 LOCK</span>
+                    </a>
+                    <a href="{% url 'account_login' %}" class="text-left text-slate-600 font-[900] text-sm uppercase tracking-[0.3em] transition flex items-center justify-between select-none group">
+                        <span class="blur-[1px] group-hover:blur-0 transition">BOOKING</span>
+                        <span class="text-[9px] font-bold text-amber-500/80 tracking-normal">🔒 LOCK</span>
+                    </a>
+                {% endif %}
+            </nav>
+        </div>
+
+        <div class="pl-2 pb-6 border-t border-white/10 pt-6">
+            <p class="text-[9px] font-bold tracking-[0.3em] text-slate-500 uppercase mb-3">SOCIALS</p>
+            <div class="flex flex-col space-y-2 text-[11px] font-bold tracking-[0.15em]">
+                <a href="https://instagram.com/recolab.id" target="_blank" class="text-slate-400 hover:text-white transition uppercase">INSTAGRAM</a>
+                <a href="https://wa.me/6285121217374" target="_blank" class="text-slate-400 hover:text-white transition uppercase">WHATSAPP</a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col items-center justify-center px-4 w-full select-none pt-20">
+        <p class="text-[10px] md:text-[11px] font-bold tracking-[0.55em] text-[#3b82f6] uppercase mb-2">
+            PREMIUM AUTOMOTIVE
+        </p>
+
+        <h1 class="text-5xl md:text-[64px] font-[900] tracking-tight text-white uppercase flex items-center justify-center leading-none select-none">
+            RECOLAB<span class="text-slate-500 font-[600] ml-0.5">.ID</span>
+        </h1>
+
+        <p class="text-[9px] md:text-[10px] tracking-[0.45em] text-slate-500 uppercase mt-3 font-semibold">
+            BEYOND PERFORMANCE
+        </p>
+
+        <div class="w-full max-w-md border-t border-slate-600 mt-10 mb-14"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-[11px] font-bold tracking-[0.25em] text-slate-400 uppercase">
+            <span>PERFORMANCE</span>
+            <span>RACING PART</span>
+            <span>2ND PART</span>
+        </div>
+    </main>
+
+    <footer class="w-full pb-6 text-center text-[8px] tracking-[0.3em] text-slate-600 uppercase font-medium">
+        © 2026 RECOLAB.ID CREATIVE.
+    </footer>
+
+    {% include 'todo/chatbot.html' %}
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar-menu');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.add('opacity-100'), 20);
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.remove('opacity-100');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+    </script>
+</body>
+</html>

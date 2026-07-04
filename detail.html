@@ -1,0 +1,194 @@
+<html lang="en" class="h-full bg-[#0a0f1d]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.nama }} - RECOLAB.ID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Animasi Pop Up Zoom ala Shopee untuk Badge Angka */
+        @keyframes shopeePop {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.6); }
+            60% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+        .animate-shopee-pop {
+            animation: shopeePop 0.5s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased min-h-full flex flex-col relative">
+
+    <header class="border-b border-gray-800/60 bg-[#0a0f1d]/90 backdrop-blur sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <a href="{% url 'store' %}" class="text-white hover:text-blue-500 transition text-xl" title="Kembali ke Toko">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </div>
+        
+        <a href="{% url 'home' %}" class="text-center flex flex-col items-center hover:opacity-80 transition">
+            <span class="text-[10px] tracking-[0.2em] text-gray-400 font-semibold uppercase">Premium Automotive</span>
+            <span class="text-md font-black tracking-widest text-white mt-0.5">RECOLAB.ID</span>
+        </a>
+
+        <div class="relative">
+            <a href="{% url 'checkout' %}" class="text-white hover:text-blue-500 transition text-lg block p-1" title="Isi Biodata / Checkout">
+                <i class="fa-solid fa-shopping-bag"></i>
+            </a>
+            {% if cart_count > 0 %}
+                <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-[#0a0f1d]">
+                    {{ cart_count }}
+                </span>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-6 py-12 flex flex-col md:flex-row gap-12 items-center md:items-start justify-center">
+        
+        <div class="w-full md:w-1/2 max-w-md flex flex-col gap-4">
+            <div class="relative bg-zinc-900/40 border border-zinc-800/50 rounded-xl overflow-hidden aspect-square flex items-center justify-center group shadow-xl">
+                <button onclick="prevImage()" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-70 hover:opacity-100 transition z-10">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+
+                {% if product.image %}
+                    <img id="main-product-img" src="{{ product.image.url }}" alt="{{ product.nama }}" class="w-full h-full object-cover transition-all duration-300">
+                {% else %}
+                    <img id="main-product-img" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=500" alt="{{ product.nama }}" class="w-full h-full object-cover transition-all duration-300">
+                {% endif %}
+
+                <button onclick="nextImage()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-70 hover:opacity-100 transition z-10">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+            </div>
+
+            <div class="flex gap-3 justify-start overflow-x-auto pb-1">
+                
+                <div onclick="changeImage(this.querySelector('img').src)" class="w-16 h-16 rounded-lg overflow-hidden border-2 border-blue-500 bg-zinc-900 cursor-pointer thumbnail-item flex-shrink-0">
+                    <img src="{% if product.image %}{{ product.image.url }}{% else %}https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=150{% endif %}" class="w-full h-full object-cover">
+                </div>
+                
+                {% for extra_img in product.images.all %}
+                <div onclick="changeImage(this.querySelector('img').src)" class="w-16 h-16 rounded-lg overflow-hidden border border-zinc-800 bg-zinc-900 opacity-60 hover:opacity-100 transition cursor-pointer thumbnail-item flex-shrink-0">
+                    <img src="{{ extra_img.image.url }}" class="w-full h-full object-cover">
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 flex flex-col justify-start pt-2">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wide text-zinc-100 uppercase">{{ product.nama }}</h1>
+            
+            <div class="flex items-center justify-between mt-3">
+                <div class="text-xl md:text-2xl font-black text-blue-500 tracking-wide">Rp {{ product.harga_format }}</div>
+                
+                <div class="text-xs bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-md text-zinc-400">
+                    Stok: <span class="font-bold text-zinc-400">{{ product.stok|default:"12" }}</span> unit
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <a href="{% url 'tambah_ke_cart' product.id %}" 
+                   class="w-full block text-center bg-blue-600 hover:bg-blue-700 active:scale-[0.98] active:bg-blue-800 text-white font-bold py-3.5 px-6 rounded-xl tracking-wider transition duration-150 shadow-lg shadow-blue-600/20 text-sm uppercase">
+                    Tambahkan ke Keranjang
+                </a>
+            </div>
+
+            <div class="mt-8 border-t border-zinc-800/80 pt-6">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-blue-500 mb-3">Deskripsi Produk</h3>
+                <p class="text-zinc-400 text-xs leading-relaxed font-light">
+                    Upgrade penampilan dan performa kendaraanmu dengan <span class="text-white font-semibold">{{ product.nama }}</span> original dari RECOLAB.ID. Item ini dirancang presisi menggunakan material premium berkualitas tinggi, tahan lama, and siap memberikan impresi berkendara yang berbeda di jalanan.
+                </p>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-100 mb-3">Detail Produk :</h3>
+                <ul class="space-y-2 text-zinc-400 text-xs font-light">
+                    <li class="flex items-start gap-2">
+                        <span class="text-zinc-600">•</span>
+                        <span>Nama Part: {{ product.nama }}</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-zinc-600">•</span>
+                        <span>Kondisi: Baru / Segel Berkualitas</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-zinc-600">•</span>
+                        <span class="uppercase">Kategori: {{ product.kategori|default:"Automotive Part" }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full border-t border-zinc-900 py-4 text-center text-[10px] tracking-widest text-zinc-600 bg-[#0a0f1d] mt-auto">
+        © 2026 RECOLAB.ID CREATIVE.
+    </footer>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.message == "add_to_cart_success" %}
+                <span id="trigger-shopee-animation" class="hidden">true</span>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    {% include 'todo/chatbot.html' %}
+
+    <script>
+        // Deteksi Trigger Pesan Sukses untuk memulai Animasi Pop-Up Angka ala Shopee
+        document.addEventListener("DOMContentLoaded", function() {
+            const trigger = document.getElementById('trigger-shopee-animation');
+            const badge = document.getElementById('cart-badge');
+            if (trigger && badge) {
+                badge.classList.add('animate-shopee-pop');
+            }
+        });
+
+        // Logika Galeri Gambar Dinamis (Tetap Mendukung Tombol Next/Prev & Klik Thumbnail)
+        let images = Array.from(document.querySelectorAll('.thumbnail-item img')).map(img => img.src);
+        let currentIndex = 0;
+        const mainImg = document.getElementById('main-product-img');
+
+        function changeImage(src) {
+            mainImg.src = src;
+            currentIndex = images.indexOf(src);
+            updateThumbnailBorders();
+        }
+
+        function nextImage() {
+            if(images.length === 0) return;
+            currentIndex = (currentIndex + 1) % images.length;
+            mainImg.src = images[currentIndex];
+            updateThumbnailBorders();
+        }
+
+        function prevImage() {
+            if(images.length === 0) return;
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            mainImg.src = images[currentIndex];
+            updateThumbnailBorders();
+        }
+
+        function updateThumbnailBorders() {
+            const thumbs = document.querySelectorAll('.thumbnail-item');
+            thumbs.forEach((thumb, index) => {
+                if (index === currentIndex) {
+                    thumb.classList.add('border-blue-500', 'opacity-100');
+                    thumb.classList.remove('border-zinc-800', 'opacity-60');
+                } else {
+                    thumb.classList.remove('border-blue-500', 'opacity-100');
+                    thumb.classList.add('border-zinc-800', 'opacity-60');
+                }
+            });
+        }
+
+        // Jalankan pembaruan array gambar secara berkala jika ada delay load data
+        window.addEventListener('load', function() {
+            images = Array.from(document.querySelectorAll('.thumbnail-item img')).map(img => img.src);
+        });
+    </script>
+</body>
+</html>

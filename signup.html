@@ -1,0 +1,265 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - Recolab.id</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b111e;       /* Biru navy sangat gelap */
+            --card-bg: #131b2e;        /* Biru slate premium */
+            --primary-accent: #2563eb;   /* Biru elektrik cerah */
+            --text-main: #ffffff;      /* Putih bersih */
+            --text-muted: #64748b;     /* Abu-abu pudar */
+            --input-bg: #0b111e;       
+            --input-border: #1e293b;
+            --error-color: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            border: 1px solid #1e293b;
+        }
+
+        .accent-bar {
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-accent);
+            margin: 0 auto 25px auto;
+            border-radius: 2px;
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        h2 span {
+            color: #64748b; 
+        }
+
+        .error-list {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .error-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+            text-align: left;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .info-text {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 0 5px;
+            text-align: left;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-accent);
+            border: none;
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .divider {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--input-border);
+        }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px;
+            background-color: #ffffff;
+            border: none;
+            color: #0b111e;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            box-sizing: border-box;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-google:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            font-size: 13px;
+            padding: 0 5px;
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+        }
+
+        .link-muted {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .link-accent {
+            color: var(--primary-accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .link-accent:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="accent-bar"></div>
+    <h2>RECOLAB<span>.ID</span></h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 25px;">Buat akun baru kamu</p>
+
+    {% if form.errors %}
+    <div class="error-list">
+        <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'account_signup' %}">
+        {% csrf_token %}
+        
+        <div class="input-group">
+            <input type="email" name="email" class="form-input" placeholder="Alamat Email" required autocomplete="email" value="{{ form.email.value|default:'' }}">
+        </div>
+        
+        <div class="input-group">
+            <input type="password" name="password1" class="form-input" placeholder="Password" required autocomplete="new-password">
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password2" class="form-input" placeholder="Konfirmasi Password" required autocomplete="new-password">
+        </div>
+
+        <div class="info-text">
+            * Password minimal harus berisikan 8 karakter dan tidak boleh terlalu pasaran.
+        </div>
+
+        <button type="submit" class="btn-submit">DAFTAR SEKARANG</button>
+    </form>
+
+    <div class="divider">ATAU</div>
+
+    <form method="POST" action="{% provider_login_url 'google' process='connect' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-google">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+            Daftar dengan Google
+        </button>
+    </form>
+
+    <div class="footer-links">
+        <span class="link-muted">Sudah punya akun?</span>
+        <a href="{% url 'account_login' %}" class="link-accent">Login di sini</a>
+    </div>
+</div>
+
+</body>
+</html>
